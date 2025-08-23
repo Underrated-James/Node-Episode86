@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Avengers: Endgame",
+    "release": "2019-04-26T00:00:00Z",
+    "duration": 181,
+    "ratings": 8.4,
+    "totalRatings": 1100000,
+    "description": "After the devastating events of Infinity War, the Avengers assemble once more to undo Thanos' actions and restore order.",
+    "createdAt": "2019-04-01T00:00:00Z",
+    "genre": "Action",
+    "directors": "Anthony Russo, Joe Russo",
+    "coverImage": "https://image.tmdb.org/t/p/original/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+    "actors": "Robert Downey Jr., Chris Evans, Scarlett Johansson",
+    "price": 19.99
+  },
+  {
+    "name": "Barbie",
+    "release": "2023-07-21T00:00:00Z",
+    "duration": 114,
+    "ratings": 7.1,
+    "totalRatings": 420000,
+    "description": "Barbie suffers a crisis that leads her to question her world and her existence.",
+    "createdAt": "2023-07-05T00:00:00Z",
+    "genre": "Comedy",
+    "directors": "Greta Gerwig",
+    "coverImage": "https://image.tmdb.org/t/p/original/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
+    "actors": "Margot Robbie, Ryan Gosling, America Ferrera",
+    "price": 14.99
+  },
+  {
+    "name": "Dune: Part Two",
+    "release": "2024-03-01T00:00:00Z",
+    "duration": 166,
+    "ratings": 8.8,
+    "totalRatings": 570000,
+    "description": "Paul Atreides unites with the Fremen to wage war against House Harkonnen and fulfill his destiny.",
+    "createdAt": "2024-02-20T00:00:00Z",
+    "genre": "Sci-Fi",
+    "directors": "Denis Villeneuve",
+    "coverImage": "https://image.tmdb.org/t/p/original/8uUU2pxm6YtK2P6u4lXK3Q2K5HB.jpg",
+    "actors": "Timothée Chalamet, Zendaya, Rebecca Ferguson",
+    "price": 17.99
+  },
+  {
+    "name": "Spider-Man: No Way Home",
+    "release": "2021-12-17T00:00:00Z",
+    "duration": 148,
+    "ratings": 8.3,
+    "totalRatings": 980000,
+    "description": "Peter Parker seeks help from Doctor Strange when the multiverse breaks open, bringing in threats from other realities.",
+    "createdAt": "2021-12-01T00:00:00Z",
+    "genre": "Superhero",
+    "directors": "Jon Watts",
+    "coverImage": "https://image.tmdb.org/t/p/original/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+    "actors": "Tom Holland, Zendaya, Benedict Cumberbatch",
+    "price": 16.49
+  },
+  
+  {
+    "name": "Oppenheimer",
+    "release": "2023-07-21T00:00:00Z",
+    "duration": 180,
+    "ratings": 8.6,
+    "totalRatings": 850000,
+    "description": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+    "createdAt": "2023-07-01T00:00:00Z",
+    "genre": "Biography",
+    "directors": "Christopher Nolan",
+    "coverImage": "https://image.tmdb.org/t/p/original/8Gxv8mj7N4VXfzydXkydkzT7f1k.jpg",
+    "actors": "Cillian Murphy, Emily Blunt, Robert Downey Jr.",
+    "price": 15.99
+  }
+]
