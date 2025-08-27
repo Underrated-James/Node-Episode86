@@ -30,6 +30,14 @@ app.get('/', (req, res) => {
   res.status(200).json({ message: 'Hello, world', status: 200 });
 });
 
+//Route Using MovieRouter
 app.use('/movies', MovieRouter);
+//Default Route for undefined routes - 404 
+app.all('*', (req, res, next) => {
+  res.status(404).json({
+    message: `Can't find ${req.originalUrl} on this server!`,
+    status: "fail "
+  })
+});
 
 module.exports = app;

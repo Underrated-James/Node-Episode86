@@ -111,10 +111,10 @@ movieSchema.pre('save', function(next){
 //executed before the document save in database
 //save()  or create()
 //insertMany, findbyIdandupdate will not work
-movieSchema.pre('save', function(next) {
-  this.createdBy = 'QUINS';
-  next();
-})
+// movieSchema.pre('save', function(next) {
+// this.createdBy = 'QUINS';
+// next();
+// })
 
 movieSchema.post('save', function(doc, next) {
   const logsDir = path.join(__dirname, '../Logs');
