@@ -33,11 +33,25 @@ app.get('/', (req, res) => {
 //Route Using MovieRouter
 app.use('/movies', MovieRouter);
 //Default Route for undefined routes - 404 
+
 app.all('*', (req, res, next) => {
-  res.status(404).json({
-    message: `Can't find ${req.originalUrl} on this server!`,
-    status: "fail "
-  })
+  // res.status(404).json({
+  //   message: `Can't find ${req.originalUrl} on this server!`,
+  //   status: "fail "
+  // })
+  const err = new Error(`Can't find ${req.originalUrl} on this server!`);
+  err.status = 'fail';
+  err.statusCode = 404;
+  next(err); // forward to global error handling middleware
+});
+
+// Global Error Handling Middleware
+app.use((err, req, res, next) => {
+  console.error('Global Error Handler:', err);
+  res.status(err.status || 500).json({
+    status: 'error',
+    message: err.message || 'Internal Server Error'
+  });
 });
 
 module.exports = app;

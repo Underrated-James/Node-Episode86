@@ -8,3 +8,5 @@ Query took 0 milliseconds to fetch the documents.
 Query took 0 milliseconds to fetch the documents.
 Query took 0 milliseconds to fetch the documents.
 A new movie document with name The Super Mario Bros. Movie has been created by QUINS
+Query took 1 milliseconds to fetch the documents.
+Query took 0 milliseconds to fetch the documents.
