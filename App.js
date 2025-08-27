@@ -5,6 +5,10 @@ const morgan = require('morgan');
 const path = require('path');
 
 const MovieRouter = require('./Routes/RoutesMovie');
+//Custom Error Class
+const CustomError = require('./Utils/CustomError');
+//gloqbal error handling middleware
+const errorController = require('./Controllers/errorController');
 
 const app = express();
 
@@ -39,19 +43,17 @@ app.all('*', (req, res, next) => {
   //   message: `Can't find ${req.originalUrl} on this server!`,
   //   status: "fail "
   // })
-  const err = new Error(`Can't find ${req.originalUrl} on this server!`);
-  err.status = 'fail';
-  err.statusCode = 404;
+  // const err = new Error(`Can't find ${req.originalUrl} on this server!`);
+  // err.status = 'fail';
+  // err.statusCode = 404;
+  // next(err); // forward to global error handling middleware
+  const err = new CustomError(`Can't find ${req.originalUrl} on this server!`, 404);
   next(err); // forward to global error handling middleware
 });
 
 // Global Error Handling Middleware
-app.use((err, req, res, next) => {
-  console.error('Global Error Handler:', err);
-  res.status(err.status || 500).json({
-    status: 'error',
-    message: err.message || 'Internal Server Error'
-  });
-});
+// Global Error Handling Middleware
+app.use(errorController);
+
 
 module.exports = app;

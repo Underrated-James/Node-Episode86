@@ -1,0 +1,14 @@
+class CustomError extends Error {
+    constructor(message, statusCode) {
+        super(message);
+        this.statusCode = statusCode;
+        this.status = statusCode >= 400 && statusCode < 500 ? 'fail' : 'error';
+
+        this.Operational = true; // to distinguish operational errors from programming errors
+        Error.captureStackTrace(this, this.constructor);
+    }
+}
+
+module.exports = CustomError;
+
+//const error = new  CustomError("This is a custom error message", 400);
