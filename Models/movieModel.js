@@ -81,7 +81,7 @@ const movieSchema = new mongoose.Schema({
   },
   createdBy: {
     type: String,
-    validate: [validator.isAlpha, 'CreatedBy must contain only alphabetic characters'],
+    //validate: [validator.isAlpha, 'CreatedBy must contain only alphabetic characters'],
   }
 });
 

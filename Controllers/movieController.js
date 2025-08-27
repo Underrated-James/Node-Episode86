@@ -2,11 +2,11 @@
 const Movie = require('../Models/movieModel')
 const qs = require('qs');
 const ApiFeatures = require('../Utils/ApiFeatures')
-
+const asyncErrorHandler = require('../Utils/AsyncErrohandler');
 
 //aggregation pipeline $unwind & $project
-exports.getMovieByGenre = async (req, res) => {
-  try {
+exports.getMovieByGenre = asyncErrorHandler (async (req, res, next) => {
+  
     const genre = req.params.genre;
     const data = await Movie.aggregate([
       { $unwind: "$genres" },
@@ -26,10 +26,7 @@ exports.getMovieByGenre = async (req, res) => {
       count: data.length,
       data
     });
-  } catch (err) {
-    res.status(500).json({ status: "error", message: err.message });
-  }
-};
+});
 
 
 
@@ -37,7 +34,7 @@ exports.getMovieByGenre = async (req, res) => {
 
 
 //aliasing Route
-exports.aliasTopRated = (req, res, next) => {
+exports.aliasTopRated =  (req, res, next) => {
   // Convert to a plain object before modifying
   req.query = {
     ...req.query,
@@ -51,8 +48,8 @@ exports.aliasTopRated = (req, res, next) => {
 };
 
 //aggregation pipeline $match & $group
-exports.getMovieStats = async (req, res) => {
-  try {
+exports.getMovieStats = asyncErrorHandler (async (req, res, next) => {
+  
     const stats = await Movie.aggregate([
       // Stage 1: Filter by rating >= 4.5 and valid release field
       { 
@@ -87,39 +84,21 @@ exports.getMovieStats = async (req, res) => {
       data: stats
     });
 
-  } catch (error) {
-    res.status(500).json({
-      status: 'error',
-      message: error.message
-    });
-  }
-};
+  
+});
 
 
-
-
-
-
-
-
-
-
-
-
-
-exports.getAllMovies = async (req, res) => {
-  try {
+exports.getAllMovies = asyncErrorHandler (async (req, res, next) => {
+  
     console.log('🎯 Final query received in getAllMovies:', req.query);
-
-
+    
     const parsedQuery = qs.parse(req.originalUrl.split('?')[1] || '');
     const features = new ApiFeatures(Movie.find(), parsedQuery)
     .filter()
     .sort()
     .limitFields()
     .paginate();
-
-
+    
     const movies = await features.query;
 
     res.status(200).json({
@@ -129,20 +108,13 @@ exports.getAllMovies = async (req, res) => {
       limit: Number(req.query.limit) || 10,
       data: { movies }
     });
-  } catch (error) {
-    res.status(500).json({
-      status: 'error',
-      message: error.message
-    });
-  }
-};
+});
 
 
 
 
-exports.getMovieById = async (req, res) => {
+exports.getMovieById = asyncErrorHandler (async (req, res, next) => {
 
-  try {
     const movie = await Movie.findOne({ _id: req.params.id });
 
     if(movie.release > Date.now()){
@@ -162,18 +134,11 @@ exports.getMovieById = async (req, res) => {
     res.status(200).json({
       status: "success",
       data: {movie}
-    });
-    
-  } catch (error) {
-    res.status(404).json({
-      status: "fail",
-      message: error.message
-    })
-  } 
-};
+    }); 
+});
 
-exports.addNewMovie = async (req, res) => {
-  try {
+exports.addNewMovie = asyncErrorHandler (async (req, res, next) => {
+  
     const movie = await Movie.create(req.body);
 
     res.status(201).json({
@@ -182,33 +147,25 @@ exports.addNewMovie = async (req, res) => {
         movie
       }
     })
-  } catch (error) {
-     res.status(400).json({
-      status: "Error Occur",
-      message: error.message
-    });
-   
-};
-};
+ 
+});
 
-exports.updateMovie = async (req, res) => {
-  try {
+
+
+exports.updateMovie = asyncErrorHandler (async (req, res, next) => {
+
     const updateMovie = await Movie.findByIdAndUpdate(req.params.id, req.body, {new: true, runValidators: true});
     res.status(200).json({
     status: "success",
     data: {
       movie: updateMovie
     }
-  })} catch (error) {
-    res.status(404).json({
-      status: "fail",
-      message: error.message
-    })
-  }
-};
+  })
 
-exports.deleteMovie = async (req, res) => {
-  try {
+});
+
+exports.deleteMovie = asyncErrorHandler (async (req, res, next) => {
+  
     const movieDelete = await Movie.findByIdAndDelete(req.params.id);
     if(!movieDelete){
       return res.status(404).json({
@@ -221,13 +178,8 @@ exports.deleteMovie = async (req, res) => {
       data: movieDelete,
       message: `Movie ${movieDelete.name} has been deleted`
     });
-  } catch (error) {
-    res.status(500).json({
-      status: "Error",
-      message: error.message
-    })
-  }
-};
+  
+});
 
 // controllers/movieController.js
 exports.validateBody = (req, res, next) => {

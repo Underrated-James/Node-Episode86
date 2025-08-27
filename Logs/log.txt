@@ -12,3 +12,10 @@ Query took 1 milliseconds to fetch the documents.
 Query took 0 milliseconds to fetch the documents.
 Query took 0 milliseconds to fetch the documents.
 Query took 0 milliseconds to fetch the documents.
+A new movie document with name Spider-Man: Across the Spider-Verse has been created by usertwo
+Query took 0 milliseconds to fetch the documents.
+Query took 1 milliseconds to fetch the documents.
+A new movie document with name Mission: Impossible Dead Reckoning Part One has been created by userthree
+Query took 0 milliseconds to fetch the documents.
+A new movie document with name Guardians of the Galaxy Vol. 3 has been created by Stan Lee v1
+Query took 0 milliseconds to fetch the documents.
